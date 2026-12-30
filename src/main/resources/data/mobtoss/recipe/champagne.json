@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": "minecraft:sweet_berries",
+		"G": "minecraft:glass_bottle",
+		"S": "minecraft:sugar"
+	},
+	"pattern": [
+		" S ",
+		"SBS",
+		" G "
+	],
+	"result": {
+		"id": "mobtoss:champagne",
+		"count": 1
+	}
+}

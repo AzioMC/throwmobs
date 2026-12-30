@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "mobtoss",
+	"version": "${version}",
+	"name": "Mob Toss",
+	"description": "Grab any mob (or another player), carry it in front of you, charge up and throw it. Original mod for Minecraft 1.21.11.",
+	"authors": ["Azio"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.azio.mobtoss.MobTossMod"],
+		"client": ["dev.azio.mobtoss.client.MobTossClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.17.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
