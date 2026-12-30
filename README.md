@@ -16,6 +16,17 @@ While you hold something, left and right click do nothing else (no hitting, plac
 - It hurts whatever it crashes into and itself when it lands hard (configurable).
 - Mobs lose their AI while carried and get it back when you let go or throw them.
 
+## Champagne
+Craft it with a glass bottle, sugar and sweet berries (a sugar on top and either side of the berries, the bottle below).
+Right click pops the cork: speed and jump boost for 10 seconds, fireworks, and everything within 8 blocks jumps for joy.
+It is in the creative tab Food & Drinks.
+
+## Easter eggs (thrown creatures landing in the right place)
+- **Barbecue** - an animal landing on a lit campfire, smoker or furnace is served as cooked food.
+- **Lab accident** - a creeper landing in a cauldron turns into gunpowder.
+- **Bounce house** - landing on a slime block or a bed bounces you (up to 3 times) with no damage.
+- **Strike!** - one throw that knocks into three creatures or more.
+
 ## Config (`config/mobtoss.json`, created on first start)
 reach (grab radius), holdDistance, minPower, maxPower, barCycleTicks, defaultPower, cooldownTicks, maxSize, allowPlayers, blockedEntities
 (the Ender Dragon and the Wither are blocked by default), impactDamage, collisions, damageMultiplier, damageCap.

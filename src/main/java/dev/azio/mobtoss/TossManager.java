@@ -53,6 +53,8 @@ public final class TossManager {
 		final UUID thrower;
 		final Set<UUID> alreadyHit = new HashSet<>();
 		int age = 0;
+		int bounces = 0;
+		boolean strikeDone = false;
 		double lastSpeed;
 
 		Thrown(ServerLevel level, UUID thrower, double speed) {
@@ -318,10 +320,25 @@ public final class TossManager {
 				flying.setDeltaMovement(velocity.scale(0.5));
 				level.playSound(null, other.blockPosition(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1.0F, 0.8F);
 			}
+			if (state.alreadyHit.size() >= 3 && !state.strikeDone) {
+				state.strikeDone = true;
+				EasterEggs.strike(level, flying, thrower);
+			}
 		}
 
 		boolean landed = flying.onGround() || flying.horizontalCollision || flying.verticalCollision;
 		if (state.age >= 3 && landed) {
+			ServerPlayer owner = level.getServer().getPlayerList().getPlayer(state.thrower);
+			EasterEggs.Result egg = EasterEggs.onLanding(level, flying, owner, state.bounces < 3);
+			if (egg == EasterEggs.Result.CONSUMED) {
+				return true;
+			}
+			if (egg == EasterEggs.Result.BOUNCE) {
+				state.bounces++;
+				state.age = 1;
+				state.lastSpeed = 0.5;
+				return false;
+			}
 			double impactSpeed = state.lastSpeed;
 			if (c.impactDamage && flying instanceof LivingEntity living && impactSpeed > 0.5) {
 				float damage = (float) Math.min(c.damageCap, impactSpeed * c.damageMultiplier);
