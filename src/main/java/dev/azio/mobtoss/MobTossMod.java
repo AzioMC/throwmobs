@@ -18,7 +18,6 @@ public class MobTossMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		TossConfig.load();
-		ModItems.init();
 
 		PayloadTypeRegistry.playC2S().register(ActionPayload.TYPE, ActionPayload.STREAM_CODEC);
 		PayloadTypeRegistry.playS2C().register(HoldStatePayload.TYPE, HoldStatePayload.STREAM_CODEC);
